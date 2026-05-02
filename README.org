@@ -1,0 +1,17 @@
+#+title: Elisp Watchtower
+[2026-05-02 Sat]
+
+An LSP server for Elisp, written in Rust to be sooper fast.
+The LSP protocol is an RPC protocol, usually messages are exchanged with an LSP server in JSON format over stdio.
+Every message has two parts: a content length header, followed by a JSON message of that length.
+When an LSP session begins, the client reaches out to the server and informs the server of its capabilities and sends some workspace info.
+The server responds with its own capabilities.
+The client acks, then the connection is live.
+
+The client sends various requests to the server as the user edits code, to notify the server about things like a hover, or an opened file, or a text edit.
+Messages with an ID expect a response with the same ID, messages without an ID are just informational.
+tower-lsp is a common crate for Rust LSPs, we can use that.
+
+To get in-depth information about elisp functions, the LSP needs to either parse out that information itself, or use emacs.
+Emacs could be launched as a background process and queried, or the client emacs could expose a little HTTP listener with which the LSP communicates, or the LSP can parse out elisp information itself.
+I'm most concerned with refactoring code, things like "go to definition" or getting docs are handled well enough within emacs itself.
